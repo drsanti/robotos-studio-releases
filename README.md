@@ -2,66 +2,68 @@
 
 Official desktop installers, release notes, and auto-update manifests for **RobotOS Studio**.
 
-## Quick Download (`v0.2.0`)
+## Quick Download (`v0.3.0`)
 
-Go to the **[Latest Release (`v0.2.0`)](https://github.com/drsanti/robotos-studio-releases/releases/latest)** or use a direct installer link below:
+Go to the **[Latest Release (`v0.3.0`)](https://github.com/drsanti/robotos-studio-releases/releases/latest)** or use a direct installer link below:
 
 | Platform | Architecture | Installer | Link |
 | :--- | :--- | :--- | :--- |
 | **macOS** | Apple Silicon (`arm64`) | 1-Line Terminal Installer *(recommended)* | See [macOS Install](#macos-apple-silicon) below |
-| **macOS** | Apple Silicon (`arm64`) | DMG Disk Image | [RobotOS.Studio_0.2.0_aarch64.dmg](https://github.com/drsanti/robotos-studio-releases/releases/download/v0.2.0/RobotOS.Studio_0.2.0_aarch64.dmg) |
-| **Windows** | x64 (64-bit) | NSIS Setup *(recommended)* | [RobotOS.Studio_0.2.0_x64-setup.exe](https://github.com/drsanti/robotos-studio-releases/releases/download/v0.2.0/RobotOS.Studio_0.2.0_x64-setup.exe) |
-| **Windows** | x64 (64-bit) | MSI Installer | [RobotOS.Studio_0.2.0_x64_en-US.msi](https://github.com/drsanti/robotos-studio-releases/releases/download/v0.2.0/RobotOS.Studio_0.2.0_x64_en-US.msi) |
+| **macOS** | Apple Silicon (`arm64`) | DMG Disk Image | [RobotOS.Studio_0.3.0_aarch64.dmg](https://github.com/drsanti/robotos-studio-releases/releases/download/v0.3.0/RobotOS.Studio_0.3.0_aarch64.dmg) |
+| **Windows** | x64 (64-bit) | NSIS Setup *(recommended)* | [RobotOS.Studio_0.3.0_x64-setup.exe](https://github.com/drsanti/robotos-studio-releases/releases/download/v0.3.0/RobotOS.Studio_0.3.0_x64-setup.exe) |
+| **Windows** | x64 (64-bit) | MSI Installer | [RobotOS.Studio_0.3.0_x64_en-US.msi](https://github.com/drsanti/robotos-studio-releases/releases/download/v0.3.0/RobotOS.Studio_0.3.0_x64_en-US.msi) |
 
 ---
 
-## What's New in `v0.2.0`
+## What's New in `v0.3.0`
 
-`v0.2.0` is a major milestone delivering end-to-end offline hardware readiness, multi-board USB sessions, host-driven TFT widgets & RGB565 image blitting, AI MCP screen drawing, and a refreshed Robotics & Digital Twin UI.
+`v0.3.0` introduces **visual live data-flow diagrams** across the entire Studio, **Fleet Mission Control & Zenoh Topic Inspector**, **5 new Flow Lab nodes**, **mutually exclusive 3-way Robotics arbitration**, and a clean **`robotos-*` Rust workspace architecture**.
 
 ### Features Added
-- **Unified Sidecar Architecture (`robotos-host` + `robotos`):** Renamed and consolidated the bundled daemon (`robotos-host` on `:7421`) and CLI (`robotos`) with automatic startup inside RobotOS Studio.
-- **Bundled Firmware `v0.4.1-rc2` (`es3c28p` & `ws28p`):** Pre-packaged, SHA-256 verified firmware for both Mic+LED (`es3c28p`) and IMU+TFT (`ws28p`) ESP32-S3 boards for one-click offline flashing.
-- **Multi-Board USB Sessions:** Connect and manage multiple ESP32-S3 boards simultaneously from the `Host :7421` status chip menu, with automatic board discovery showing human-readable board names (`ES3C28P (Mic + LED)`, `WS28P (IMU + TFT)`).
-- **Official Python SDK (`robotos-studio-sdk`):** Installable Python client (`BoardClient`, `SimClient`, `TftCanvas`, `TouchButton`, `TouchEvent`, `MicEvent`) with live sensor-driven TFT widgets and `DRAW_BLIT` RGB565 image/buffer rendering.
-- **MCP AI Screen Drawing:** Built-in MCP tools (`boards_list`, `board_tft_draw`, `board_tft_clear`, `board_tft_status`) supporting both safe-body (`canvasLocal`) and full-screen `320×240` (`fullscreen`) TFT rendering.
-- **Native 60 FPS `droneTarget` Autopilot:** Smooth waypoint flight and IMU tilt-to-fly arbitration in the 3D Robotics & Digital Twin workspace.
-- **Optional Zenoh Bridge Supervisor:** Toggleable Zenoh bridge directly from the `Host :7421` menu for distributed robotics messaging.
-- **Robotics & Status Bar UI Refresh:**
-  - Floating top-center frosted pill dock (`E-STOP`, `Focus`, `Follow`) in the Robotics viewport.
-  - Consistent Lucide prefix icons on all Arbitration & Controls buttons and compact `Back Home` labeling.
-  - Tightened left/right overlay panel top spacing and a symmetrically centered footer status bar with zero horizontal padding.
+- **Fleet Mission Control & Live Zenoh Inspector (`Host :7421` → `Fleet Roles & Zenoh Topics…`):**
+  - 4-card live KPI strip (`Boards Online`, `Active Topics`, `Total Messages`, `Zenoh Bridge`).
+  - Interactive **Live Fleet Topology** SVG showing physical boards (`ES3C28P`, `WS28P`) → `robotos-host :7421 · Zenoh Bus` → `3D Digital Twin`, `MCP & Workshop`, `Flow & SDK`, with animated signal wires and click-to-filter topic selection.
+  - 2-column **Hardware Board Cards** with role binding (`Voice & Alert`, `IMU Controller`, `TFT HUD`, `Sensor Node`), one-click **`TFT`** ping, **`Beep`** speaker check, and **`+ Connect` / `Disconnect`**.
+  - Live **Zenoh Topic Stream** with JSON formatting and 1-click **Quick Publish Presets** (`Ping Fleet`, `Mission Ready`, `TFT Alert`).
+- **Reusable Live Data-Flow Node Graphs (`StudioFlowDiagram`) + Dock/Undock Floating Windows:**
+  - Interactive theme-aware node graphs embedded in **Robotics Arbitration Control Flow**, **Edge-ML Live Inference Pipeline**, **MCP AI Control Flow**, and **Firmware Flash Pipeline**.
+  - Every diagram includes an **Undock (`Maximize2`)** icon button to pop out into a **draggable, resizable floating window** and a **Dock (`Minimize2`)** button to snap it back.
+- **3-Way Mutually Exclusive Robotics Controller UX:**
+  - `Manual`, `ESP32-S3 IMU Drive`, and `Python SDK` are now strictly mutually exclusive — only one active controller highlights green at a time, synchronized 1-to-1 with the `CONTROL FLOW` graph.
+- **Flow & Automation Lab Expansion:**
+  - Added **`TftWidgetSink`**, **`BoardRouter`**, **`ZenohPub`**, **`ZenohSub`**, and **`McpAction`** catalog nodes, plus live board SFX/TFT execution hooks on `BuzzerSink` and `TftTextSink`.
+- **Clean `robotos-*` Rust Workspace Architecture:**
+  - Split `ml-wire` into **`robotos-wire`** (pure Rust COBS/board protocol, zero C build deps) + **`robotos-ml`** (Goertzel Mel DSP + DS-CNN FFI), and renamed `ml-project` / `ml-flash` / `ml-record` / `studio-host` to **`robotos-*`**.
+- **Bundled Firmware `v0.4.1-rc2` (`es3c28p` & `ws28p`):**
+  - Pre-packaged offline flashing with transparent `DRAW_TEXT`, `0.27s` offline `BoardInfo` handshake, `DrawCmd mode = 3` full-screen `320×240` takeover + PSRAM snapshot two-way double-tap toggle, and `DRAW_BLIT` RGB565 images.
 
 ### Bug Fixes
-- **Eliminated Duplicate `HOST` Tabs on TFT:** Fixed `ml-wire` `encode_ui_list()` to send `UI_OP_LIST (0x03)` instead of `UI_OP_CREATE (0x01)`.
-- **Offline Board Handshake (`0.27s`):** Firmware now emits `BoardInfo (0x28)` immediately on every `TimeSync`, fixing offline USB detection when boards are not connected to Wi-Fi.
-- **Full-Screen Host Takeover & Two-Way Double-Tap Toggle:** Added `DrawCmd mode = 3` (`320×240` full-screen takeover) backed by a 153 KB PSRAM framebuffer snapshot so double-tapping the touchscreen cleanly switches back and forth between Firmware UI and Host UI.
-- **Transparent TFT Text & Silent Physical Buttons:** Fixed `DRAW_TEXT` background transparency (`bg == color` sentinel) and disabled unintended page-switching/click sounds on physical button short presses while keeping `KeyEvent (0x2C)` over USB and power long-press intact.
-- **Reliable `DRAW_BLIT` Serial Framing:** Sized RGB565 tile blits (`16×16` per `DrawCmd`) to stay safely within the ~1 KiB COBS serial frame limit.
-- **Localhost CORS Allowlist:** Allowed local web/workshop clients cleanly on `robotos-host :7421`.
+- Eliminated confusing dual-active green state between `Manual` and `ESP32-S3 IMU Drive`.
+- Centered footer status bar with `0px` horizontal padding and fixed tight tab spacing in the Fleet Inspector.
+- Fixed `unused_mut` macOS compiler warnings in `robotos-host` and a pre-existing `ProjectLabel` unit test in `robotos-project`.
+- Cleaned up frontend UI/error strings from `studio-host` to `robotos-host` while preserving backward-compatible project schemas.
 
 ---
 
-## Next Milestones (Roadmap)
+## Next Milestones (`v0.4.0` Roadmap)
 
-- **`v0.2.0` Windows (`windows-x86_64`) Installer:** Build and merge the Windows NSIS/MSI release artifacts into `v0.2.0` `latest.json` alongside `darwin-aarch64`.
-- **Signed & Notarized Releases:** Apple Developer ID notarization (macOS) and Authenticode signing (Windows) to eliminate Gatekeeper / SmartScreen prompts.
-- **Multi-Robot Zenoh Fleet Orchestration:** Live multi-agent telemetry, topic graph visualization, and coordinated swarm control across physical boards and 3D twins.
-- **Wi-Fi OTA Firmware Updates:** Wireless firmware flashing and version diagnostics alongside USB `espflash`.
-- **Expanded Board & Flow Graph Ecosystem:** Additional ESP32-S3 / actuator board profiles, Flow & Automation nodes, and workshop lab templates.
+- **`v0.3.0` Windows (`windows-x86_64`) Installer Merge:** Build and merge Windows NSIS/MSI artifacts into `v0.3.0` `latest.json` alongside `darwin-aarch64`.
+- **Wi-Fi Board Link & OTA Firmware Updates:** Wireless ESP32-S3 discovery, streaming, and OTA flashing without USB cables.
+- **Signed & Notarized Releases:** Apple Developer ID notarization (macOS) and Windows Authenticode signing.
+- **New Hardware Board Profiles:** Motor/servo/arm controller boards and expanded Flow Lab templates.
 
 ---
 
 ## How to Install
 
 ### macOS (Apple Silicon)
-**Recommended — 1-line installer** (downloads `v0.2.0`, installs to `/Applications`, and clears the Gatekeeper quarantine flag):
+**Recommended — 1-line installer** (downloads latest release, installs to `/Applications`, and clears Gatekeeper quarantine):
 ```bash
 curl -fsSL https://raw.githubusercontent.com/drsanti/robotos-studio/main/scripts/install-macos.sh | sh
 ```
 
 **Manual `.dmg` install:**
-1. Download **`RobotOS.Studio_0.2.0_aarch64.dmg`**.
+1. Download **`RobotOS.Studio_0.3.0_aarch64.dmg`**.
 2. Open the `.dmg` file and drag **RobotOS Studio** into your **Applications** folder.
 3. On first launch, if macOS Gatekeeper warns that the app cannot be verified, run:
    ```bash
@@ -69,23 +71,12 @@ curl -fsSL https://raw.githubusercontent.com/drsanti/robotos-studio/main/scripts
    ```
 
 ### Windows (10 / 11, x64)
-1. Download **`RobotOS.Studio_0.2.0_x64-setup.exe`** (or `.msi`).
-2. Double-click the installer to run it.
-   - If **Windows SmartScreen** shows *"Windows protected your PC"*, click **More info** → **Run anyway**.
-3. Follow the setup wizard and launch **RobotOS Studio** from the Start Menu or Desktop shortcut.
+1. Download **`RobotOS.Studio_0.3.0_x64-setup.exe`** (or `.msi`).
+2. Double-click the installer to run it (if SmartScreen prompts, click **More info** → **Run anyway**).
+3. Launch **RobotOS Studio** from the Start Menu or Desktop shortcut.
 
 ---
 
 ## Automatic Updates
 
-Once installed, RobotOS Studio checks [`latest.json`](https://github.com/drsanti/robotos-studio-releases/releases/latest/download/latest.json) automatically and prompts you when a new version is available.
-
----
-
-## Release Files Explained
-
-You only need the installer for your OS (`-setup.exe`, `.msi`, or `.dmg`). The other files on the Releases page are used by the built-in updater:
-
-- `latest.json` — cross-platform update manifest read by the app
-- `*.sig` — cryptographic update signatures
-- `RobotOS.Studio.app.tar.gz` — macOS in-app auto-update archive
+RobotOS Studio checks [`latest.json`](https://github.com/drsanti/robotos-studio-releases/releases/latest/download/latest.json) automatically and prompts you when a new version is available.
