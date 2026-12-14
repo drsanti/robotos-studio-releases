@@ -5,6 +5,7 @@ Official desktop installers, release notes, and auto-update manifests for **Robo
 ## Quick Download (`v0.3.0`)
 
 Go to the **[Latest Release (`v0.3.0`)](https://github.com/drsanti/robotos-studio-releases/releases/latest)** or use a direct installer link below:
+> **Headless CLI & MCP:** See the **[RobotOS CLI Reference (`CLI_REFERENCE.md`)](CLI_REFERENCE.md)** for full `robotos` command-line usage (`host`, `board`, `sys`, `rtc`, `splash`, `page`, `wifi`, `ble`, `mcp`, `flash`, `scene`, and more).
 
 | Platform | Architecture | Installer | Link |
 | :--- | :--- | :--- | :--- |
